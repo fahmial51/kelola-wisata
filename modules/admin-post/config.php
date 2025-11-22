@@ -114,7 +114,7 @@ return [
                             'route' => ['adminPost', ['type' => 'hotel']],
                             'perms' => 'manage_post'
                         ],
-                        'all-tour-guide' => [
+                        'all-activity' => [
                             'label' => 'All Activity',
                             'icon'  => '<i></i>',
                             'route' => ['adminPost', ['type' => 'activity']],
@@ -247,6 +247,11 @@ return [
                 'info-instagram' => [
                     'label' => 'Tour Instagram Link',
                     'type' => 'url',
+                    'rules' => []
+                ],
+                'info-quota' => [
+                    'label' => 'Quota reservation per day',
+                    'type' => 'number',
                     'rules' => []
                 ],
             ],

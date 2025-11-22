@@ -23,7 +23,7 @@ class PostController extends \Admin\Controller
         return [
             '_meta' => [
                 'title' => $title,
-                'menus' => ['post', 'all-destination']
+                'menus' => ['post', 'all-'.strtolower($title)]
             ],
             'subtitle' => $title,
             'pages' => null

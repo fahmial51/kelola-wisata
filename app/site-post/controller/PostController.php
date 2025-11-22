@@ -11,6 +11,7 @@ use Site\Library\Meta as SiteMeta;
 use SitePost\Library\Meta;
 use Post\Model\Post;
 use Contact\Library\Contact;
+use Contact\Model\Contact as _Contact;
 use LibFormatter\Library\Formatter;
 use LibForm\Library\Form;
 use LibRecaptcha\Library\Validator;
@@ -105,6 +106,14 @@ class PostController extends \Site\Controller
                         $this->res->render('contact/single', $params);
                         return $this->res->send();
                     }
+                }
+
+                
+                // check quota reservation
+                $check_quota = _Contact::count(['date' => $fields->date]);
+                if(isset($post->info->quota) && $check_quota > $post->info->quota) {
+                    $params['max_quota'] = 'The maximum number of reservations for your selected date has been exceeded.';
+                    return $this->resp('post/activity', $params);
                 }
 
                 if(!Contact::add((array)$fields)){
